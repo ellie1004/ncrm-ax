@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>NCRM AI 전환 제안서 · KR컨설팅</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NCRM · KR컨설팅" />
+<meta property="og:title" content="NCRM AI 전환 컨설팅 제안서" />
+<meta property="og:description" content="신용리스크 관리·고객성장지원의 AI 전환 — 이윤 극대화·손실 감소·업무 자동화. 중개사 역할 재정의·3시나리오 정량효과·리스크/규제/투자. KR컨설팅 김세광 전문위원." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="NCRM AI 전환 컨설팅 제안서" />
+<meta name="twitter:description" content="이윤·손실·자동화의 AI 전환 제안 · 3시나리오 정량효과 · KR컨설팅" />
+<meta name="theme-color" content="#16203a" />
+<meta property="og:url" content="https://ncrm-proposal.netlify.app" />
+<meta property="og:image" content="https://ellie1004.github.io/ncrm-ax/og/proposal.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ellie1004.github.io/ncrm-ax/og/proposal.png" />
+<style>
+/* NCRM 브랜드바 (주입) */
+.ncrm-brandbar{display:flex;align-items:center;gap:14px;padding:12px 22px;
+  background:#ffffff;border-bottom:1px solid #e6eaf1;box-shadow:0 1px 0 rgba(14,28,56,.03);}
+.ncrm-brandbar .ncrm-logo{height:34px;width:auto;display:block;}
+.ncrm-brandbar .ncrm-brandtag{font-size:11px;letter-spacing:.14em;font-weight:600;
+  color:#8a94ab;text-transform:uppercase;margin-left:2px;}
+@media (max-width:560px){.ncrm-brandbar .ncrm-brandtag{display:none;}}
+@media (prefers-color-scheme:dark){
+  .ncrm-brandbar{background:#0e1626;border-bottom:1px solid #22304a;}
+  .ncrm-brandbar .ncrm-brandtag{color:#7f8ba6;}
+}
+:root[data-theme="dark"] .ncrm-brandbar{background:#0e1626;border-bottom:1px solid #22304a;}
+:root[data-theme="light"] .ncrm-brandbar{background:#ffffff;border-bottom:1px solid #e6eaf1;}
+</style>
+</head>
+<body>
+<div class="ncrm-brandbar" role="banner">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtgAAAIRCAYAAABwNMp5AAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR4nO3d3XXbyLbu/Wft0ffyG4G4IpD27ekLoSOwVgRmR9BgBKYjIDqCBUew5QgWdNHXW4rgUBEcM4J+L1C0ijA/ALBQswD8f2NomJIpYkoCgQeFicI//s9/vlcCAAAAEMQvkh6siwAAAACm4r+sCwAAAACmhIANAAAABETABgAAAAIiYAMAAAABEbABAACAgAjYAAAAQEAEbAAAACAgAjYAAAAQEAEbAAAACIiADQAAAAREwAYAAAACImADAAAAARGwAQAAgIAI2AAAAEBABGwAAAAgIAI2AAAAEBABGwAAAAiIgA0AAAAERMAGAAAAAiJgAwAAAAERsAEAAICACNgAAABAQARsAAAAICACNgAAABAQARsAAAAIiIANAAAABETABgAAAAIiYAMAAAABEbABAACAgAjYAAAAQEAEbAAAACAgAjYAAAAQEAEbAAAACIiADQAAAAREwAYAAAACImADAAAAARGwAQAAgIAI2AAAAEBABGwAAAAgIAI2AAAAEBABGwAAAAiIgA0AAAAERMAGAAAAAiJgAwAAAAERsAEAAICACNgAAABAQARsAAAAICACNgAAABAQARsAAAAIiIANAAAABETABgAAAAIiYAMAAAABEbABAACAgAjYAAAAQEAEbAAAACAgAjYAAAAQEAEbAAAACIiADQAAAAREwAYAAAACImADAAAAARGwAQAAgIAI2AAAAEBABGwAAAAgIAI2AAAAEBABGwAAAAiIgA0AAAAERMAGAAAAAiJgAwAAAAERsAEAAICACNgAAABAQARsAAAAICACNgAAABAQARsAAAAIiIANAAAABETABgAAAAIiYAMAAAABEbABAACAgAjYAAAAQEAEbAAAACAgAjYAAAAQEAEbAAAACIiADQAAAAREwAYAAAACImADAAAAARGwAQAAgIAI2AAAAEBABGwAAAAgIAI2AAAAEBABGwAAAAiIgA0AAAAERMAGAAAAAiJgAwAAAAERsAEAAICACNgAAABAQARsAAAAICACNgAAABAQARsAAAAIiIANAAAABETABgAAAAIiYAMAAAABEbABAACAgAjYAAAAQEAEbAAAACAgAjYAAAAQEAEbAAAACIiADQAAAARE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" alt="NCRM — New Credit Risk Management" class="ncrm-logo" />
+  <span class="ncrm-brandtag">NEW CREDIT RISK MANAGEMENT · AI 전환 컨설팅</span>
+</div>
+<style>
+  :root{
+    --paper:#f8f8f5; --page:#ffffff; --ink:#16203a; --ink-2:#33405c; --muted:#5b6784; --faint:#93a0b8;
+    --line:#e4e6ec; --line-2:#eef0f4; --navy:#16203a; --teal:#0f766e; --teal-2:#0d8a80; --teal-tint:#e6f2f0;
+    --gold:#a5813f; --gold-tint:#f4ecdd;
+    --good:#1a8f5a; --warn:#c98a1e; --risk:#c0453b; --good-t:#e6f3ec; --warn-t:#f7efdc; --risk-t:#f7e6e4;
+    --shadow:0 18px 44px -30px rgba(20,30,60,.4); --maxw:920px; font-synthesis-weight:none;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#0e1420; --page:#141b28; --ink:#e9edf5; --ink-2:#c2cade; --muted:#94a1bb; --faint:#5f6d88;
+    --line:#26304250; --line:#273043; --line-2:#1e2637; --navy:#e9edf5; --teal:#4ec7ba; --teal-2:#5fd3c6; --teal-tint:rgba(78,199,186,.1);
+    --gold:#cba668; --gold-tint:rgba(203,166,104,.12);
+    --good:#43c98a; --warn:#e0a94a; --risk:#e2685e; --good-t:rgba(67,201,138,.12); --warn-t:rgba(224,169,74,.12); --risk-t:rgba(226,104,94,.12);
+    --shadow:0 22px 50px -32px rgba(0,0,0,.75);
+  }}
+  :root[data-theme="light"]{--paper:#f8f8f5;--page:#fff;--ink:#16203a;--ink-2:#33405c;--muted:#5b6784;--faint:#93a0b8;--line:#e4e6ec;--line-2:#eef0f4;--teal:#0f766e;--teal-2:#0d8a80;--teal-tint:#e6f2f0;--gold:#a5813f;--gold-tint:#f4ecdd;--good:#1a8f5a;--warn:#c98a1e;--risk:#c0453b;--good-t:#e6f3ec;--warn-t:#f7efdc;--risk-t:#f7e6e4;--shadow:0 18px 44px -30px rgba(20,30,60,.4)}
+  :root[data-theme="dark"]{--paper:#0e1420;--page:#141b28;--ink:#e9edf5;--ink-2:#c2cade;--muted:#94a1bb;--faint:#5f6d88;--line:#273043;--line-2:#1e2637;--teal:#4ec7ba;--teal-2:#5fd3c6;--teal-tint:rgba(78,199,186,.1);--gold:#cba668;--gold-tint:rgba(203,166,104,.12);--good:#43c98a;--warn:#e0a94a;--risk:#e2685e;--good-t:rgba(67,201,138,.12);--warn-t:rgba(224,169,74,.12);--risk-t:rgba(226,104,94,.12);--shadow:0 22px 50px -32px rgba(0,0,0,.75)}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+  .doc{max-width:var(--maxw);margin:26px auto;background:var(--page);border:1px solid var(--line);
+    border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .pad{padding:0 clamp(24px,5vw,64px)}
+  a{color:var(--teal-2)}
+
+  /* topbar */
+  .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+  .bar .in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:12px;height:52px;padding:0 20px}
+  .bar .b{font-weight:800;letter-spacing:-.02em;font-size:14px}
+  .bar .b span{color:var(--teal)}
+  .bar .sp{flex:1}
+  .bar .conf{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .tbtn{font:inherit;font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 11px;cursor:pointer}
+  .tbtn:hover{color:var(--ink);border-color:var(--teal)}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:3px}
+
+  /* cover */
+  .cover{background:linear-gradient(160deg,var(--navy),color-mix(in srgb,var(--navy) 82%,var(--teal)));color:#eef2fa;position:relative;overflow:hidden}
+  :root[data-theme="dark"] .cover,@media (prefers-color-scheme:dark){.cover{background:linear-gradient(160deg,#0b1220,#10202a)}}
+  .cover .pad{padding-top:56px;padding-bottom:48px;position:relative}
+  #grid{position:absolute;inset:0;opacity:.5}
+  .cover .rel{position:relative}
+  .cover .ver{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9fc8c2;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 12px;margin-bottom:22px}
+  .cover h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.14;font-weight:800;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+  .cover .sub{margin:14px 0 0;color:#c3d2e6;font-size:16px}
+  .cover .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:#a9bad2}
+  .cover .meta b{color:#eef2fa;font-weight:600}
+
+  /* v2 badge note */
+  .whatnew{background:var(--teal-tint);border-left:3px solid var(--teal);margin:0;padding:16px 20px;font-size:13.5px;color:var(--ink-2)}
+  .whatnew b{color:var(--teal-2)}
+
+  section{padding:38px 0;border-top:1px solid var(--line-2)}
+  section:first-of-type{border-top:0}
+  h2{margin:0 0 6px;font-size:clamp(19px,3vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1.28;display:flex;gap:12px;align-items:baseline}
+  h2 .no{font-family:ui-monospace,monospace;color:var(--teal);font-size:15px;font-weight:700}
+  h3{margin:24px 0 8px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  p{margin:12px 0 0}
+  .lead{color:var(--ink-2);font-size:15.5px}
+  strong{font-weight:700}
+
+  .thesis{margin:20px 0;padding:22px 24px;background:var(--gold-tint);border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));
+    font-size:clamp(17px,2.6vw,21px);font-weight:700;line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
+  .thesis::before{content:"“";color:var(--gold);font-size:1.4em;font-weight:800;margin-right:4px}
+  .thesis::after{content:"”";color:var(--gold);font-weight:800}
+
+  .callout{margin:18px 0;padding:15px 18px;border-radius:10px;font-size:14px;display:flex;gap:12px}
+  .callout .ic{font-size:17px;line-height:1.3}
+  .callout.warn{background:var(--warn-t);border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line))}
+  .callout.info{background:var(--teal-tint);border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line))}
+  .callout b{font-weight:700}
+
+  /* tables */
+  .tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
+  thead th{background:var(--navy);color:#eef2fa;text-align:left;padding:11px 14px;font-weight:600;font-size:12.5px;letter-spacing:.01em}
+  @media (prefers-color-scheme:dark){thead th{background:#1c2637}}
+  :root[data-theme="dark"] thead th{background:#1c2637}
+  tbody td{padding:10px 14px;border-top:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--paper) 55%,transparent)}
+  td b,td strong{color:var(--ink)}
+  .num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl{background:var(--teal-tint)!important}
+  .hl td{color:var(--ink);font-weight:600}
+  .sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+  .sev.h{background:var(--risk-t);color:var(--risk)} .sev.m{background:var(--warn-t);color:var(--warn)} .sev.l{background:var(--good-t);color:var(--good)}
+
+  /* 3-goal / kpi cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card .t{font-weight:800;font-size:14px}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card .teal{color:var(--teal-2)}
+
+  .ask{margin:18px 0;padding:20px 22px;background:var(--navy);color:#eef2fa;border-radius:12px}
+  @media (prefers-color-scheme:dark){.ask{background:#1c2637}} :root[data-theme="dark"] .ask{background:#1c2637}
+  .ask .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9fc8c2;font-weight:700}
+  .ask .big{font-size:17px;font-weight:700;margin-top:6px;color:#fff}
+
+  /* chart */
+  .chartwrap{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .chartwrap .cap{font-size:12px;color:var(--muted);margin-bottom:10px}
+  #simchart{width:100%;height:180px;display:block}
+
+  ul.clean{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  ul.clean li{padding-left:20px;position:relative;font-size:14.5px;color:var(--ink-2)}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  ul.clean li b{color:var(--ink)}
+
+  footer{background:var(--navy);color:#b9c6dc;padding:26px clamp(24px,5vw,64px) 34px}
+  @media (prefers-color-scheme:dark){footer{background:#0b1220}} :root[data-theme="dark"] footer{background:#0b1220}
+  footer h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  footer .discl{font-size:12px;line-height:1.6;color:#8a9ab5;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+
+  @media (max-width:720px){.cards{grid-template-columns:1fr}.doc{margin:0;border-radius:0;border:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="bar">
+  <div class="in">
+    <span class="b">KR<span>·</span>컨설팅</span>
+    <span class="sp"></span>
+    <span class="conf">Confidential</span>
+    <button class="tbtn" id="tbtn" type="button" aria-label="테마 전환">◐</button>
+  </div>
+</div>
+
+<div class="doc">
+  <header class="cover">
+    <canvas id="grid" aria-hidden="true"></canvas>
+    <div class="pad rel">
+      <span class="ver">Proposal v2 · 3전문가 검토판</span>
+      <h1>NCRM AI 전환 제안서</h1>
+      <p class="sub">신용리스크 관리·고객성장지원의 AI 전환 — 이윤 극대화 · 손실 감소 · 업무 자동화</p>
+      <div class="meta">
+        <span>고객사 <b>엔씨알엠보험중개(주) · NCRM</b></span>
+        <span>작성 <b>KR 컨설팅 · 김세광 전문위원</b></span>
+        <span>분야 <b>신용리스크·금융 AI 전환</b></span>
+      </div>
+    </div>
+  </header>
+
+  <p class="whatnew pad"><b>v2 개정 요지</b> — ① NCRM은 <b>보험중개회사</b>다: AI 역할을 원수사(인수·한도결정)가 아니라 <b>중개사(고객 자문·청약 최적화·원수사 매칭)</b>로 재정의 · ② 효과 수치를 <b>3시나리오 + 가설 명시</b>로 · ③ 비용 breakdown·3년 TCO·리스크표·성과연동·데이터 게이트·규제 매트릭스·수행역량 추가.</p>
+
+  <main class="pad">
+
+    <section>
+      <h2><span class="no">01</span>제안 개요</h2>
+      <p class="lead">NCRM은 금융감독원 등록 보험중개회사로서, 기업의 신용리스크를 <strong>진단하고 최적의 보험·금융으로 연결·관리</strong>합니다. 본 제안의 핵심 명제는 하나입니다.</p>
+      <div class="thesis">우리가 신용위험을 직접 인수하는 것이 아니라, 고객을 가장 잘 맞는 원수사에 가장 빠르고 유리하게 붙인다.</div>
+      <p>원수보험사가 AI로 인수·한도·프라이싱을 고도화하는 지금, <strong>중개사의 경쟁력은 '고객 편에서 리스크를 진단하고 청약을 최적화하는 속도와 정확도'</strong>에서 갈립니다. AI는 NCRM의 사람 중심 전문성을 대체하지 않고 <strong>증강</strong>합니다.</p>
+      <div class="cards">
+        <div class="card"><div class="t">이윤 극대화</div><div class="d">고객 포트폴리오 리스크 진단 → 최적 담보·원수사 추천, 청약 신속화 <span class="teal">→ 전환·수수료↑</span></div></div>
+        <div class="card"><div class="t">손실 감소</div><div class="d">가입거래처 EWS(조기경보)를 고객 대신 통역, 역선택 관리 <span class="teal">→ 대손 사전차단</span></div></div>
+        <div class="card"><div class="t">업무 자동화</div><div class="d">질의서·한도신청·청약서류 원수사 기준 자동 정제·보상·FAQ <span class="teal">→ 시간·오류↓</span></div></div>
+      </div>
+      <div class="ask"><div class="lab">One-ask · 이 제안이 요청하는 단 하나의 결정</div><div class="big">① 2주 무상 진단 워크숍 → ② '길라잡이 AI + 청약 최적화' 8주 PoC 예산 승인</div></div>
+      <p style="font-size:13.5px;color:var(--muted)">함께 제공: <b>AI 효과 시뮬레이터</b>(NCRM 숫자로 3시나리오 확인) + <b>신용리스크 길라잡이 AI 데모</b>(자사 FAQ 대화형).</p>
+    </section>
+
+    <section>
+      <h2><span class="no">02</span>현황 진단과 AI 적용 기회 <span style="font-size:12px;color:var(--muted);font-weight:500">*현재는 가설 — 2주 무상 진단으로 확정</span></h2>
+      <p>NCRM은 매출채권신용보험·수출보험·보증보험·팩토링·기업신용정보/채권추심·BNPL을 <strong>중개</strong>합니다. 본질은 <strong>"데이터로 거래상대방 위험을 판단하고, 그 위험을 최적의 보험·금융으로 연결·관리하는 일"</strong>이며, AI가 가장 큰 효과를 내는 영역과 정확히 일치합니다.</p>
+      <div class="callout warn"><span class="ic">⚠️</span><div><b>역할 경계(중요):</b> PD 산정·신용한도 확정·인수심사는 <b>원수사(서울보증·한국무역보험공사 등)의 권한</b>입니다. NCRM AI는 이를 대신하지 않고, 고객 편에서 리스크를 진단하고 청약을 원수사 기준에 맞게 최적화합니다.</div></div>
+      <h3>2.2 페인포인트 <span style="font-size:12px;color:var(--muted);font-weight:400">(공개정보·업계기준 가설 — 실사로 확정)</span></h3>
+      <div class="tw"><table><thead><tr><th style="width:26%">구분</th><th>현재의 어려움(개선 기회)</th></tr></thead><tbody>
+        <tr><td><b>청약~심사 속도</b></td><td>질의서 제출 후 원수사 신용한도 심사·청약까지 수주~수개월 — 빠른 거래기회 상실</td></tr>
+        <tr><td><b>수작업 부담</b></td><td>거래처별 한도신청·질의서·청약·보상서류 작성·대조 반복</td></tr>
+        <tr><td><b>정적 정보제공</b></td><td>'신용리스크 길라잡이'가 게시판형 FAQ — 고객이 직접 찾아야 함</td></tr>
+        <tr><td><b>조기감지 통역</b></td><td>가입거래처 부실 징후를 고객이 이해하도록 상시 통역·경보하는 체계 강화 여지</td></tr>
+        <tr><td><b>우량고객 발굴</b></td><td>신용이력이 얕지만 건전한 거래처를 원수사에 잘 붙일 데이터 기반 도구 필요</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2><span class="no">03</span>왜 지금 AI인가 — 시장·경쟁·규제</h2>
+      <h3>3.1 글로벌 선도사는 이미 상용 단계</h3>
+      <ul class="clean">
+        <li><b>Allianz UK 'BRIAN'</b> — 800쪽 언더라이팅 지침을 즉시 검색·답변하고 출처 문단까지 링크하는 AI 비서. 파일럿(190명·3,000건) 후 2025.1 전면가동, 이후 <b>13,000건+ 질의</b> 처리하며 <b>약 65,000분(≈135 영업일)</b> 절감. → NCRM '길라잡이 AI'(§6)가 이 모델.</li>
+        <li><b>Allianz Trade 브로커–언더라이터 API</b> — 2021.10 업계최초 PoC 성공, <b>2024년 BPL·Whitespace와 실서비스 상용화</b>. 보험중개회사 NCRM에 가장 직접적인 벤치마크.</li>
+        <li><b>Allianz Trade · Coface</b> — 리스크등급·사기탐지·의사결정 브리핑 자동화. 공통 메시지: "AI는 사람을 대체하지 않고 분석가·언더라이터를 더 정확·효율적으로."</li>
+      </ul>
+      <div class="callout info"><span class="ic">📈</span><div><b>안 하면?</b> 시장은 이미 PoC를 넘어 상용화로 갔습니다. 원수사·경쟁 중개사가 청약을 몇 시간에 처리할 때 수기로 수주가 걸리면 <b>계약 기회가 그쪽으로 이탈</b>합니다. 지금은 선택이 아니라 속도의 문제입니다.</div></div>
+      <h3>3.2 국내 규제 — 설계 단계부터 준수</h3>
+      <ul class="clean">
+        <li><b>인공지능기본법 2026.1.22 시행</b>(세계 최초 전면적용급) — 고영향·생성형 AI 의무.</li>
+        <li><b>금융 AI 7대 원칙</b>(거버넌스·합법성·<b>보조수단성</b>·신뢰성·금융안정성·신의성실·보안성) — '보조수단성' = AI는 사람 판단을 대체 아닌 <b>보조</b>. 본 제안 철학과 일치.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">04</span>상품별 AI 적용 — 중개사 역할로 재정의</h2>
+      <div class="callout info"><span class="ic">🎯</span><div><b>원칙:</b> NCRM은 인수하지 않는다. 고객을 진단하고, 최적 원수사에 최적 조건으로, 가장 빠르게 붙인다.</div></div>
+      <div class="tw"><table><thead><tr><th style="width:20%">상품</th><th>중개사 NCRM의 AI (원수사 기능 아님)</th><th style="width:20%">기대효과</th></tr></thead><tbody>
+        <tr class="hl"><td><b>매출채권신용보험</b><br><span style="font-size:11px;color:var(--teal)">핵심</span></td><td>고객 매출처 포트폴리오 리스크 진단 → 담보구성·한도전략 제안, <b>청약서류를 원수사 심사기준에 맞게 자동 정제</b>, 우량 후보 발굴</td><td>전환율↑·청약속도↑</td></tr>
+        <tr><td>수출보험</td><td>국가·바이어 리스크 신호를 고객에게 통역, 최적 커버리지·원수사 매칭</td><td>해외거래 확대</td></tr>
+        <tr><td>보증보험</td><td>제출서류 진위·요건 사전 자동검증(원수사 반려 예방)</td><td>발급속도↑·재작업↓</td></tr>
+        <tr><td>팩토링</td><td>매출채권 리스크 신호로 조기 현금화 구조 제안(매입 판단은 자금사)</td><td>유동성 컨설팅↑</td></tr>
+        <tr><td>기업신용정보·채권추심</td><td>공개·계약정보 기반 신용요약 리포트 초안 자동화, 회수 우선순위 통역 <span style="font-size:11px;color:var(--muted)">*기업신용조회업 인가 경계 준수</span></td><td>분석·추심 효율↑</td></tr>
+        <tr><td>BNPL</td><td>판매자 대상 가맹 리스크 자문·이상거래 신호 통역(실시간 승인은 제공사)</td><td>자문 부가가치↑</td></tr>
+      </tbody></table></div>
+      <h3>4.1 매출채권신용보험(핵심) — As-is → To-be</h3>
+      <ul class="clean">
+        <li><b>As-is:</b> 고객 요청 → 거래처 정보수집 → 질의서 작성 → 원수사 제출 → 심사대기 → 청약. 수집·작성·대조가 수작업.</li>
+        <li><b>To-be(AI 증강):</b> 고객 매출처 리스트 업로드 → <b>포트폴리오 리스크 진단(공개·CB 데이터)</b> → 담보·한도전략과 <b>가장 잘 붙는 원수사 추천</b> → <b>청약서류 자동초안·원수사 기준 체크</b> → 사람 검수 후 제출.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">05</span>정량 효과 시뮬레이션 <span style="font-size:12px;color:var(--muted);font-weight:500">*가설 · 3시나리오</span></h2>
+      <div class="callout warn"><span class="ic">🧮</span><div>아래는 <b>공개 벤치마크 기반 '기대 가능 범위' 가설</b>이며, 동봉 시뮬레이터에 <b>NCRM 실제 숫자</b>를 넣어 재계산합니다. 원수사 심사속도 벤치마크는 원수사 몫이며, NCRM 효과에는 '청약 준비·정제' 자동화만 반영(이중계상 방지).</div></div>
+      <div class="chartwrap"><div class="cap">중개수수료 매출 (억원) — 현재 → 3시나리오 · 표지 기준은 '중립'</div><canvas id="simchart" aria-hidden="true"></canvas></div>
+      <div class="tw"><table><thead><tr><th>항목</th><th class="num">현재</th><th class="num">보수</th><th class="num">중립</th><th class="num">공격</th></tr></thead><tbody>
+        <tr><td>상담→청약 전환율</td><td class="num">35%</td><td class="num">39%</td><td class="num">42%</td><td class="num">45%</td></tr>
+        <tr><td>청약→계약 체결률</td><td class="num">70%</td><td class="num">73%</td><td class="num">75%</td><td class="num">78%</td></tr>
+        <tr><td>연간 계약</td><td class="num">147</td><td class="num">171</td><td class="num">189</td><td class="num">211</td></tr>
+        <tr class="hl"><td><b>중개수수료 매출</b></td><td class="num">6.6억</td><td class="num">7.7억</td><td class="num">8.5억</td><td class="num">9.5억</td></tr>
+        <tr><td>청약준비 시간</td><td class="num">16h</td><td class="num">10h</td><td class="num">8h</td><td class="num">6h</td></tr>
+        <tr><td>인건비 절감(연)</td><td class="num">–</td><td class="num">0.42억</td><td class="num">0.60억</td><td class="num">0.81억</td></tr>
+        <tr><td>증분효익(연)</td><td class="num">–</td><td class="num">1.49억</td><td class="num">2.49억</td><td class="num">3.67억</td></tr>
+        <tr><td><b>1년차 순ROI</b></td><td class="num">–</td><td class="num">~0%<br><span style="font-size:10px;color:var(--muted)">손익분기</span></td><td class="num">~66%</td><td class="num">~145%</td></tr>
+        <tr><td>투자회수</td><td class="num">–</td><td class="num">~12개월</td><td class="num">~7.2개월</td><td class="num">~4.9개월</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13px;color:var(--muted)"><b>표지에는 '중립'을 씁니다.</b> 낙관치 하나만 박지 않습니다. 본 표는 <b>동봉 시뮬레이터 계산값과 일치</b>하며(정밀 계산이라 보수 시나리오는 손익분기), 실제는 NCRM 데이터로 재산정합니다. <b>보수 시나리오가 손익분기</b>인 것은 이 예시 투자액(1.5억)이 보수 효익과 비슷하기 때문으로, NCRM 실제 규모가 크면 ROI는 올라갑니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">06</span>디지털 도구 — 웹앱(동봉)</h2>
+      <ul class="clean">
+        <li><b>AI 효과 시뮬레이터</b> — NCRM 숫자를 넣으면 3시나리오 매출·ROI·회수기간 즉시 계산. 경영진 설명회용.</li>
+        <li><b>신용리스크 길라잡이 AI</b> — 게시판 FAQ를 대화형 RAG로. 실운영은 사내 약관·상품자료 학습(=BRIAN 모델). <b>중개사가 소유한 데이터라 PoC 성공확률 최고 → 1단계 권장.</b></li>
+        <li><b>청약 최적화·브로커-원수사 연계(확장)</b> — 청약·한도신청·보상청구 디지털화. Allianz Trade API 상용화 모델.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">07</span>추진 로드맵 — 작게 시작, 게이트로 확장</h2>
+      <div class="tw"><table><thead><tr><th>단계</th><th style="width:14%">기간</th><th>활동·산출물</th><th style="width:26%">통과 게이트(KPI)</th></tr></thead><tbody>
+        <tr><td><b>1. 무상 진단</b></td><td>2주</td><td>데이터 가용성·업무 실사, KPI 합의 · <i>진단·KPI 정의서</i></td><td class="hl"><b>데이터 미달이면 착수 안 함</b></td></tr>
+        <tr><td><b>2. PoC</b></td><td>8주</td><td>길라잡이 AI + 청약 최적화 시범 · <i>PoC 결과보고</i></td><td>정답률 ≥ 목표·청약준비 X%↓</td></tr>
+        <tr><td><b>3. 검증·개발</b></td><td>3~6개월</td><td>독립검증·설명가능성·연동 · <i>검증보고·설계서</i></td><td>성능·규제 게이트 통과</td></tr>
+        <tr><td><b>4. 도입·확장</b></td><td>6~12개월</td><td>현업 적용·타상품 확장·교육 · <i>운영매뉴얼·ROI리포트</i></td><td>실측 ROI·현업 채택률</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13.5px;color:var(--ink-2)"><b>1단계 우선순위</b> = 데이터가 준비된 '길라잡이 AI'(중개사 소유 데이터) + '청약 최적화'. PD 예측형 과제는 데이터 확보 후로 미룹니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">08</span>거버넌스·규제·리스크 관리</h2>
+      <h3>8.1 Top 리스크 &amp; 완화</h3>
+      <div class="tw"><table><thead><tr><th style="width:26%">리스크</th><th style="width:12%">가능성</th><th style="width:12%">영향</th><th>완화책</th></tr></thead><tbody>
+        <tr><td>데이터 부족(PD 라벨)</td><td><span class="sev h">高</span></td><td><span class="sev h">高</span></td><td>1단계 데이터 게이트·비예측형부터·CB 제휴</td></tr>
+        <tr><td>모형 성능 미달</td><td><span class="sev m">中</span></td><td><span class="sev h">高</span></td><td>성능 게이트 미달 시 미착수, 성과연동 과금</td></tr>
+        <tr><td>규제 변화·인가 이슈</td><td><span class="sev m">中</span></td><td><span class="sev m">中</span></td><td>규제 매트릭스·컴플라이언스 바이 디자인</td></tr>
+        <tr><td>현업 저항·시스템 연동</td><td><span class="sev m">中</span></td><td><span class="sev m">中</span></td><td>HITL·교육·기존 심사시스템 API 연동 사전산정</td></tr>
+        <tr><td>벤더 종속</td><td><span class="sev m">中</span></td><td><span class="sev m">中</span></td><td>표준·산출물 소유권·이관 조항</td></tr>
+      </tbody></table></div>
+      <h3>8.2 규제 매트릭스</h3>
+      <div class="tw"><table><thead><tr><th style="width:30%">규제</th><th>적용 지점</th><th style="width:30%">NCRM 대응</th></tr></thead><tbody>
+        <tr><td>인공지능기본법(2026.1.22)</td><td>생성형·고영향 AI</td><td>투명성·설명 표기</td></tr>
+        <tr><td>금융 AI 7대 원칙</td><td>전 과제</td><td>보조수단성·독립검증·드리프트</td></tr>
+        <tr><td>신용정보법 §36조의2</td><td>자동화 평가 대응요구권</td><td>불이익 결정 설명·재심 경로</td></tr>
+        <tr><td>기업신용조회업 인가</td><td>신용리포트 자동화</td><td><b>인가 경계 준수</b>(요약초안·자문 한정)</td></tr>
+        <tr><td>개인정보보호법</td><td>(신용)정보 처리·위탁</td><td>제3자(클라우드·개발사) 리스크 별도관리</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13.5px;color:var(--ink-2)"><b>안전장치:</b> 보조수단성·HITL(최종결정 사람)·XAI(불이익 결정 근거)·개발분리 독립검증·정기 성능점검·드리프트 모니터링.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">09</span>투자·기대효과·다음 단계</h2>
+      <h3>9.1 투자 breakdown <span style="font-size:12px;color:var(--muted);font-weight:400">(예시 · 상한 cap 명시)</span></h3>
+      <div class="tw"><table><thead><tr><th>항목</th><th class="num">1년차(예시)</th><th>비고</th></tr></thead><tbody>
+        <tr><td>진단·PoC(길라잡이+청약최적화)</td><td class="num">3,000만</td><td>무상 진단 후 확정</td></tr>
+        <tr><td>모형·자동화 개발</td><td class="num">6,000만</td><td>상품 수 따라 조정, <b>상한 cap 계약</b></td></tr>
+        <tr><td>웹앱·연동</td><td class="num">3,000만</td><td>기존 시스템 API 범위 반영</td></tr>
+        <tr><td>교육·거버넌스</td><td class="num">3,000만</td><td></td></tr>
+        <tr class="hl"><td><b>1년차 합계</b></td><td class="num"><b>~1.5억</b></td><td>상한 명시</td></tr>
+        <tr><td>운영·재학습(2년차~)</td><td class="num">연 3~4천만</td><td><b>TCO에 포함</b></td></tr>
+      </tbody></table></div>
+      <p><b>3년 TCO(중립·가설):</b> 누적 투자 약 2.2억 대비 누적 효익(수수료 증분+자동화 절감)으로 <b>2년차 내 누적 흑자 전환</b> 목표. <b>성과연동 옵션</b> — PoC KPI 미달 시 잔금 미지급/Success fee 구조로 "우리 숫자로 재현되는 것만 지불"하시도록.</p>
+      <h3>9.2 수행역량 (Case Track Record)</h3>
+      <ul class="clean">
+        <li>작성자는 <b>AI 도구로 실제 웹서비스를 직접 기획·개발·배포</b>해 온 실행형 컨설턴트 — 특히 <b>보험약관 검색 서비스(=길라잡이 AI와 직결)</b> · 음식점 주문 웹앱(실서비스) · 컨설팅 기업 웹사이트 등. <span style="font-size:11px;color:var(--muted)">(고객사 실명은 동의 전 익명)</span></li>
+        <li>교육학 박사의 <b>교수설계 역량 + 실전 구현</b>의 결합 — "자료 화면이 아니라 접속되는 주소를 보여드립니다."</li>
+        <li><span style="color:var(--muted)">금융 PD/신용모형 특화 레퍼런스·구현팀은 진단 단계에서 함께 제시 (정직 고지: 현시점 별도 확보 예정).</span></li>
+      </ul>
+      <div class="ask"><div class="lab">다음 단계</div><div class="big">① 2주 무상 진단 → ② 길라잡이 AI + 청약 최적화 8주 PoC 승인 → ③ 성과 검증 후 확장</div></div>
+    </section>
+
+    <section>
+      <h2><span class="no">📖</span>쉬운 용어 풀이</h2>
+      <p class="lead">이 제안서에 나오는 금융·AI 용어를 쉬운 말로 정리했습니다. 발표·검토 시 참고하세요.</p>
+      <div class="tw"><table><thead><tr><th style="width:26%">용어</th><th>쉬운 뜻</th></tr></thead><tbody>
+        <tr><td><b>원수사</b>(원수보험사)</td><td>실제로 보험을 '파는' 보험회사. NCRM은 이 회사들의 상품을 고객에게 <b>중개(연결)</b>하는 역할입니다.</td></tr>
+        <tr><td><b>인수심사</b>(언더라이팅)</td><td>보험사가 "이 위험을 받아줄지, 얼마까지 보장할지"를 <b>심사·결정</b>하는 일. (원수사의 권한)</td></tr>
+        <tr><td><b>신용한도</b></td><td>한 거래처에 대해 <b>얼마까지 보장해 줄지</b> 정한 상한 금액.</td></tr>
+        <tr><td><b>PD</b>(부도확률)</td><td>거래처가 <b>돈을 못 갚을 확률</b>. Probability of Default.</td></tr>
+        <tr><td><b>EWS</b>(조기경보)</td><td>거래처의 <b>부실 징후를 미리 알려주는</b> 시스템. Early Warning System.</td></tr>
+        <tr><td><b>XAI</b>(설명가능 AI)</td><td>AI가 <b>"왜 그렇게 판단했는지"를 사람이 이해하도록 설명</b>해 주는 것. (불이익 결정에 필수)</td></tr>
+        <tr><td><b>역선택</b></td><td><b>위험이 큰 쪽만 골라</b> 보험에 들려는 현상. 방치하면 손해율이 올라감.</td></tr>
+        <tr><td><b>드리프트</b></td><td>AI 모델이 시간이 지나며 <b>낡아서 성능이 떨어지는</b> 것. 정기 점검이 필요.</td></tr>
+        <tr><td><b>보조수단성</b></td><td>AI는 사람 판단을 <b>'돕는 보조'</b>일 뿐, 최종 결정·책임은 사람에게 있다는 원칙.</td></tr>
+        <tr><td><b>HITL</b>(사람 개입)</td><td>Human-in-the-loop. <b>사람이 중간에 검토·결정</b>하는 구조.</td></tr>
+        <tr><td><b>PoC</b></td><td>Proof of Concept. <b>작게 시험해 효과를 먼저 검증</b>하는 단계.</td></tr>
+        <tr><td><b>TCO</b>(총소유비용)</td><td>도입비뿐 아니라 <b>운영·유지비까지 합친 전체 비용</b>.</td></tr>
+        <tr><td><b>RAG</b></td><td>AI가 <b>자료를 '찾아서' 답하는</b> 방식. 길라잡이 AI가 이 방식입니다.</td></tr>
+        <tr><td><b>마이데이터</b></td><td>흩어진 <b>본인 신용정보를 모아</b> 관리·활용하는 것.</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <h4>근거 · 면책</h4>
+    <p style="font-size:12.5px;line-height:1.65;color:#b9c6dc;margin:0">참고: NCRM 홈페이지 · 금융위 금융분야 AI 가이드라인·7대원칙 · 인공지능기본법(2026.1.22 시행) · Allianz UK BRIAN(65,000분·135영업일 절감) · Allianz Trade 브로커-언더라이터 API(2021 PoC→2024 상용화) · Coface · NIST AI RMF 1.0 · ISO/IEC 42001·23894 · 자본시장연구원 등.</p>
+    <p class="discl">본 제안서의 통계·시뮬레이션은 공개 산업자료 기반 '기대 가능 범위' 가설·예시이며, 실제 성과는 NCRM 데이터·환경에 따라 달라져 프로젝트별 재검증합니다. 원수사 고유기능(인수·한도·프라이싱)은 NCRM 권한이 아니며 본 제안은 중개사 역할에 한정합니다. 본 문서는 법률·회계 자문을 대체하지 않습니다. · KR 컨설팅 · 김세광 전문위원</p>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    document.getElementById("tbtn").addEventListener("click",function(){
+      var c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+      root.setAttribute("data-theme",c==="dark"?"light":"dark");
+      drawGrid(); drawChart();
+    });
+    function cssv(v){return getComputedStyle(root).getPropertyValue(v).trim()}
+    var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // cover grid texture
+    var g=document.getElementById("grid");
+    function drawGrid(){
+      if(!g)return; var p=g.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+      g.width=p.width*d; g.height=p.height*d; var x=g.getContext("2d"); x.setTransform(d,0,0,d,0,0);
+      x.clearRect(0,0,p.width,p.height); x.strokeStyle="rgba(255,255,255,.06)"; x.lineWidth=1;
+      for(var i=0;i<p.width;i+=34){x.beginPath();x.moveTo(i,0);x.lineTo(i,p.height);x.stroke();}
+      for(var j=0;j<p.height;j+=34){x.beginPath();x.moveTo(0,j);x.lineTo(p.width,j);x.stroke();}
+      // a few teal nodes
+      x.fillStyle="rgba(78,199,186,.5)";
+      [[.72,.3],[.85,.62],[.63,.8]].forEach(function(n){x.beginPath();x.arc(n[0]*p.width,n[1]*p.height,3,0,7);x.fill();});
+    }
+
+    // simulation bar chart: 매출 6.6 / 7.7 / 8.5(hl) / 9.5
+    var c=document.getElementById("simchart");
+    function drawChart(){
+      if(!c)return; var p=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+      c.width=p.width*d; c.height=180*d; var x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0);
+      var W=p.width,H=180; x.clearRect(0,0,W,H);
+      var data=[{l:"현재",v:6.6,hl:0},{l:"보수",v:7.7,hl:0},{l:"중립",v:8.5,hl:1},{l:"공격",v:9.5,hl:0}];
+      var max=10, padB=28, padT=14, n=data.length, gap=26, bw=(W-gap*(n+1))/n;
+      var teal=cssv("--teal")||"#0f766e", faint=cssv("--faint")||"#93a0b8", line=cssv("--line")||"#e4e6ec", ink=cssv("--ink")||"#16203a", gold=cssv("--gold")||"#a5813f";
+      x.strokeStyle=line; x.beginPath(); x.moveTo(0,H-padB); x.lineTo(W,H-padB); x.stroke();
+      data.forEach(function(dp,i){
+        var h=(dp.v/max)*(H-padB-padT), bx=gap+i*(bw+gap), by=H-padB-h;
+        x.fillStyle=dp.hl?gold:(i===0?faint:teal); x.globalAlpha=dp.hl?1:(i===0?.55:.9);
+        var r=6; x.beginPath(); x.moveTo(bx,by+r); x.arcTo(bx,by,bx+r,by,r); x.arcTo(bx+bw,by,bx+bw,by+r,r); x.lineTo(bx+bw,H-padB); x.lineTo(bx,H-padB); x.closePath(); x.fill();
+        x.globalAlpha=1;
+        x.fillStyle=ink; x.font="600 12px ui-monospace,monospace"; x.textAlign="center"; x.fillText(dp.v+"억",bx+bw/2,by-6);
+        x.fillStyle=faint; x.font="12px -apple-system,sans-serif"; x.fillText(dp.l,bx+bw/2,H-9);
+      });
+    }
+    function all(){drawGrid();drawChart();}
+    all(); addEventListener("resize",all);
+  })();
+</script>
+
+</body>
+</html>

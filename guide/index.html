@@ -91,8 +91,8 @@
   .bubble .pts{margin:12px 0 0;display:flex;flex-direction:column;gap:8px}
   .bubble .pt{display:flex;gap:10px;font-size:14px;color:var(--ink2)}
   .bubble .pt .ic{color:var(--accent);flex-shrink:0;font-weight:800}
-  .src{margin-top:13px;padding-top:11px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:7px}
-  .src .tag{color:var(--accent-ink);font-weight:700;background:var(--accent-soft);border-radius:6px;padding:2px 7px}
+  .src{margin-top:13px;padding-top:11px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.55}
+  .src .tag{color:var(--accent-ink);font-weight:700;background:var(--accent-soft);border-radius:6px;padding:2px 7px;flex-shrink:0}
   .related{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .related button{font:inherit;font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);border:1px solid transparent;border-radius:9px;padding:6px 11px;cursor:pointer;transition:.15s}
   .related button:hover{border-color:var(--accent);transform:translateY(-1px)}
@@ -164,6 +164,18 @@
      body:"① 거래처가 못 갚아도 손실을 보상받아 대손을 막고, ② 위험이 줄어드니 신규·해외 거래를 더 과감히 확대할 수 있으며, ③ 보험에 든 매출채권은 은행 자금조달·팩토링에서 더 유리하게 평가받습니다.",
      pts:["대손 방지 (안전판)","매출 확대 (공격 여력)","자금조달 우대 (유동성)"]}
   ];
+  var BASIS={
+    acr:"국내외 매출채권보험(한국무역보험공사·서울보증 등 원수사 상품)의 통용 정의·보장구조 기준. 실제 보장·한도·요율은 원수사 약관·심사에 따릅니다.",
+    limit:"신용보험 인수심사(언더라이팅) 실무의 일반 원리 기준 — 한도 결정 주체는 원수사이며, 실제 한도는 원수사 심사 결과에 따릅니다.",
+    export:"한국무역보험공사(K-SURE) 등 수출보험의 신용위험·비상위험 구분 개념 기준.",
+    surety:"이행·지급·입찰·하자보증 등 보증보험의 통용 유형 개념 기준.",
+    factoring:"매출채권 팩토링(외상매출 조기 현금화)의 일반 금융 실무 개념 기준.",
+    cbcollect:"기업신용조회·채권추심 서비스의 일반 개념 기준 — 신용조회업·추심 관련 인가·법 범위 내에서 제공됩니다.",
+    bnpl:"후불결제(Buy Now, Pay Later)의 일반 개념·리스크 구조 기준.",
+    broker:"금융감독원 등록 보험중개회사(보험업법상 '보험중개') 역할의 일반 정의 기준.",
+    claim:"신용보험 보험금 청구·심사 절차의 일반 실무 기준 — 실제 지급 여부·금액은 원수사 약관·심사에 따릅니다.",
+    benefit:"신용보험의 대손방지·매출확대·자금조달 우대 효과에 대한 일반 실무 통설 기준."
+  };
   var GREET={title:"안녕하세요, 신용리스크 길라잡이 AI입니다.",body:"매출채권신용보험·수출보험·보증보험·팩토링·채권추심·BNPL 등 신용리스크와 보험에 대해 무엇이든 물어보세요. 아래 주제를 눌러 시작하셔도 됩니다.",pts:null,src:null};
   function norm(s){return (s||"").toLowerCase().replace(/\s+/g,"");}
   function search(q){var nq=norm(q),best=null,bs=0;KB.forEach(function(e){var s=0;e.k.forEach(function(kw){if(nq.indexOf(norm(kw))>=0)s+=2;});if(nq.indexOf(norm(e.t))>=0)s+=3;if(s>bs){bs=s;best=e;}});return bs>0?best:null;}
@@ -175,8 +187,9 @@
     var d=document.createElement("div");d.className="msg ai";
     var h='<div class="a">🛡️</div><div class="bubble"><h4>'+esc(e.title)+'</h4><p>'+esc(e.body)+'</p>';
     if(e.pts){h+='<div class="pts">'+e.pts.map(function(p){return '<div class="pt"><span class="ic">›</span><span>'+esc(p)+'</span></div>';}).join("")+'</div>';}
-    if(e.src!==null){h+='<div class="src"><span class="tag">관련 주제</span>'+esc(e.t||"신용리스크 길라잡이")+' · 일반 안내(데모)</div>';}
-    if(e.pts){h+='<div class="disc">※ 일반 안내입니다. 실제 보장·조건·한도는 NCRM 및 원수보험사의 약관을 따릅니다.</div>';}
+    var _b=BASIS[e.id];
+    if(_b){h+='<div class="src"><span class="tag">📎 근거</span><span>'+esc(_b)+'</span></div>';}
+    if(e.pts){h+='<div class="disc">※ 이 답변은 <b>일반 개념 안내(데모)</b>입니다. 실운영 버전은 NCRM 사내 약관·상품자료·상담이력을 학습해 답하며, 실제 보장·조건·한도는 NCRM 및 원수보험사 약관을 따릅니다.</div>';}
     var rel=e.rel||[];
     if(rel.length){h+='<div class="related">'+rel.map(function(r){return '<button data-q="'+esc(r.title)+'">'+esc(r.t)+'</button>';}).join("")+'</div>';}
     h+='</div>';d.innerHTML=h;chat.appendChild(d);

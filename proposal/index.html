@@ -147,6 +147,17 @@
   .chartwrap .cap{font-size:12px;color:var(--muted);margin-bottom:10px}
   #simchart{width:100%;height:180px;display:block}
 
+  /* 산출 근거 (§5 계산 과정) */
+  .deriv{margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+  .deriv .dh{background:var(--teal);color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;letter-spacing:-.01em}
+  .deriv .dh span{font-weight:500;opacity:.9;font-size:12px}
+  .deriv ol{margin:0;padding:6px 0;list-style:none;counter-reset:d}
+  .deriv li{counter-increment:d;position:relative;padding:11px 18px 11px 50px;font-size:13.5px;color:var(--ink-2);line-height:1.6;border-top:1px solid var(--line2)}
+  .deriv li:first-child{border-top:0}
+  .deriv li::before{content:counter(d);position:absolute;left:16px;top:11px;width:22px;height:22px;border-radius:7px;background:var(--teal-soft,rgba(15,118,110,.12));color:var(--teal);font-weight:800;font-size:12px;display:grid;place-items:center;font-family:ui-monospace,monospace}
+  .deriv li b{color:var(--ink);font-weight:700}
+  .deriv .df{padding:11px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--teal) 4%,transparent);line-height:1.7}
+
   ul.clean{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
   ul.clean li{padding-left:20px;position:relative;font-size:14.5px;color:var(--ink-2)}
   ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
@@ -267,6 +278,18 @@
         <tr><td>투자회수</td><td class="num">–</td><td class="num">~12개월</td><td class="num">~7.2개월</td><td class="num">~4.9개월</td></tr>
       </tbody></table></div>
       <p style="font-size:13px;color:var(--muted)"><b>표지에는 '중립'을 씁니다.</b> 낙관치 하나만 박지 않습니다. 본 표는 <b>동봉 시뮬레이터 계산값과 일치</b>하며(정밀 계산이라 보수 시나리오는 손익분기), 실제는 NCRM 데이터로 재산정합니다. <b>보수 시나리오가 손익분기</b>인 것은 이 예시 투자액(1.5억)이 보수 효익과 비슷하기 때문으로, NCRM 실제 규모가 크면 ROI는 올라갑니다.</p>
+
+      <div class="deriv">
+        <div class="dh">🧮 산출 근거 — '중립' 숫자는 이렇게 나옵니다 <span>(동봉 시뮬레이터에서 값을 바꿔가며 실시간 확인 가능)</span></div>
+        <ol>
+          <li><b>지금 매출 6.6억</b> = 연간 상담 600건 × 전환율 35% = 청약 210건 → 체결률 70% = <b>계약 147건</b> × 건당 중개수수료 450만원(계약당 보험료 3,000만 × 수수료율 15%).</li>
+          <li><b>AI로 매출 8.5억 (+1.9억)</b> = 상담 응대·청약 자료 준비를 AI가 도와 전환율 35%→<b>42%</b>·체결률 70%→<b>75%</b>로 올라 계약 147→<b>189건</b>.</li>
+          <li><b>인건비 절감 0.6억</b> = 청약 1건 준비 16h→<b>8h</b>, 늘어난 청약 포함 연 약 2,016시간 절약 × 시급 3만원.</li>
+          <li><b>증분효익 2.49억</b> = 매출 증가 1.9억 + 인건비 절감 0.6억.</li>
+          <li><b>1년차 순ROI ~66% · 회수 ~7.2개월</b> = (증분효익 2.49억 − 투자 1.5억) ÷ 투자 1.5억 × 100 · 투자 1.5억 ÷ (증분효익 ÷ 12).</li>
+        </ol>
+        <div class="df"><b>계산식</b> &nbsp;증분효익 = (AI적용 매출 − 현재 매출) + 인건비 절감 &nbsp;·&nbsp; 순ROI = (증분효익 − 투자) ÷ 투자 × 100 &nbsp;·&nbsp; 투자회수(개월) = 투자 ÷ (증분효익 ÷ 12) &nbsp;— 모든 입력값은 <b>가설 예시</b>이며 NCRM 실제 숫자로 재산정합니다.</div>
+      </div>
     </section>
 
     <section>

@@ -138,6 +138,22 @@
   .reset:hover{color:var(--ink);border-color:var(--accent)}
 
   .disc{font-size:12px;color:var(--faint);line-height:1.65;margin:20px 0 40px}
+
+  /* 계산 근거 설명 패널 */
+  .why .ph{cursor:pointer;user-select:none;margin-bottom:0}
+  .why .ph h3 small{color:var(--muted);font-weight:600;font-size:13px}
+  .why .tog{font-size:12.5px;color:var(--accent-ink);font-weight:700;white-space:nowrap}
+  .wbody{margin-top:8px}
+  .why.collapsed .wbody{display:none}
+  .wstep{display:flex;gap:14px;padding:13px 2px;border-top:1px solid var(--line2)}
+  .wstep:first-child{border-top:none;padding-top:6px}
+  .wstep .no{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:13px;display:grid;place-items:center;font-family:ui-monospace,monospace}
+  .wstep .tx{font-size:13.5px;color:var(--ink2);line-height:1.64}
+  .wstep .tx b{color:var(--ink);font-weight:700}
+  .hl{color:var(--accent-ink);font-weight:800;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .hlg{color:var(--gold);font-weight:800;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .wform{margin-top:14px;padding:12px 15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.75}
+  .wform b{color:var(--ink2)}
   @media (max-width:900px){.layout{grid-template-columns:1fr}.controls{position:static}.heroes{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -163,6 +179,10 @@
         <canvas id="chart" aria-hidden="true"></canvas>
       </div>
       <div class="tw"><table><thead><tr><th>항목</th><th>현재</th><th>보수</th><th class="b">중립</th><th>공격</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <div class="panel why" id="why">
+        <div class="ph" id="whytoggle"><h3>왜 이 숫자가 나올까? <small>— 중립 시나리오로 한 단계씩 쉽게 풀이 (값을 바꾸면 설명도 같이 바뀝니다)</small></h3><span class="tog" id="whytog">▾ 접기</span></div>
+        <div class="wbody" id="wbody"></div>
+      </div>
       <p class="disc">※ 본 계산은 입력값 기반 <b>기대 가능 범위 예시</b>이며, 실제 성과는 NCRM 데이터·환경에 따라 달라집니다. 원수사 심사속도 벤치마크는 제외하고 <b>중개사의 청약 준비·정제 자동화</b>만 반영했습니다. &nbsp;ROI = (증분효익 − 투자) ÷ 투자 · 회수 = 투자 ÷ 월 증분효익.</p>
     </main>
 
@@ -205,6 +225,29 @@
     return out;
   }
   function won(m){return m>=10000?(m/10000).toFixed(1)+"억":Math.round(m).toLocaleString()+"만";}
+  function eok(m){return (m/10000).toFixed(1)+"억";}
+  function wageTxt(w){return w>=10000?(Math.round(w/10000*10)/10)+"만원":w.toLocaleString()+"원";}
+  function renderWhy(o){
+    var leads=val("leads"),prem=val("prem"),fee=val("fee"),conv=val("conv"),close=val("close"),time=val("time"),wage=val("wage"),invest=val("invest");
+    var s=o.scen[1]; // 중립 = 표지 기준
+    var apps0=Math.round(o.base.apps),deals0=Math.round(o.base.deals);
+    var perC=won(prem*fee/100)+"원";
+    var conv2=Math.min(conv+7,98),close2=Math.min(close+5,99);
+    var deals2=Math.round(s.deals),revDelta=s.rev-o.base.rev;
+    var t2=Math.round(s.t2),hoursSaved=Math.round(s.apps*(time-s.t2));
+    var paybackTxt=s.payback?s.payback.toFixed(1)+"개월":"—";
+    var H=function(x){return '<span class="hl">'+x+'</span>';},G=function(x){return '<span class="hlg">'+x+'</span>';};
+    var steps=[
+      '<b>지금은 이렇습니다.</b> 연간 상담 '+H(leads.toLocaleString()+'명')+' 중 '+H(conv+'%')+'가 청약서를 작성 → 청약 '+H(apps0.toLocaleString()+'건')+'. 그중 '+H(close+'%')+'가 실제 계약으로 이어져 <b>계약 '+deals0.toLocaleString()+'건</b>. 계약 1건당 중개수수료는 보험료 '+H(prem.toLocaleString()+'만')+' × 수수료율 '+H(fee+'%')+' = '+H(perC)+' → 지금 매출 '+G(won(o.base.rev))+'.',
+      '<b>AI를 넣으면 (중립 기준):</b> 상담 응대·청약 자료 준비를 AI가 도와서 <b>전환율 '+conv+'% → '+H(conv2+'%')+'</b>, <b>체결률 '+close+'% → '+H(close2+'%')+'</b>로 조금씩 올라갑니다. → 계약이 '+deals0.toLocaleString()+'건 → '+H(deals2.toLocaleString()+'건')+'으로 늘어요.',
+      '<b>그래서 매출이 늡니다.</b> 계약 '+deals2.toLocaleString()+'건 × '+perC+' = 매출 '+G(won(s.rev))+'. 지금보다 '+H('+'+eok(revDelta))+' 증가합니다.',
+      '<b>시간(=인건비)도 아낍니다.</b> 청약 1건 준비 '+H(time+'h')+'를 AI가 '+H(t2+'h')+'로 줄여줍니다. 늘어난 청약까지 합쳐 연 '+H('약 '+hoursSaved.toLocaleString()+'시간')+' 절약 × 시급 '+H(wageTxt(wage))+' = '+H('약 '+won(s.laborSave)+'원')+' 인건비 절감.',
+      '<b>최종 계산.</b> 늘어난 이익(=증분효익) = 매출증가 '+eok(revDelta)+' + 인건비절감 '+eok(s.laborSave)+' = '+G(eok(s.benefit))+'. 여기서 AI 투자 '+H(won(invest))+'을 빼고 투자로 나누면 → <b>1년차 순ROI '+G(Math.round(s.roi)+'%')+'</b>, 투자금은 <b>약 '+G(paybackTxt)+'</b>이면 회수됩니다.'
+    ];
+    var html=steps.map(function(t,i){return '<div class="wstep"><div class="no">'+(i+1)+'</div><div class="tx">'+t+'</div></div>';}).join("");
+    html+='<div class="wform"><b>계산식</b> &nbsp;증분효익 = (AI적용 매출 − 현재 매출) + 인건비 절감 &nbsp;·&nbsp; 순ROI = (증분효익 − 투자) ÷ 투자 × 100 &nbsp;·&nbsp; 투자회수(개월) = 투자 ÷ (증분효익 ÷ 12)</div>';
+    document.getElementById("wbody").innerHTML=html;
+  }
   function render(){
     document.getElementById("v_leads").textContent=val("leads").toLocaleString();
     document.getElementById("v_prem").textContent=val("prem").toLocaleString()+"만";
@@ -231,6 +274,7 @@
     h+=row("1년차 순ROI","–",function(s){return Math.round(s.roi)+"%";});
     h+=row("투자회수","–",function(s){return s.payback?s.payback.toFixed(1)+"개월":"–";});
     document.getElementById("tbody").innerHTML=h;
+    renderWhy(o);
     drawChart(o);
   }
   var c=document.getElementById("chart");
@@ -258,6 +302,7 @@
   }
   ["leads","prem","fee","conv","close","time","invest","wage"].forEach(function(id){document.getElementById(id).addEventListener("input",render);});
   document.getElementById("reset").addEventListener("click",function(){for(var k in DEF)document.getElementById(k).value=DEF[k];render();});
+  (function(){var w=document.getElementById("why");document.getElementById("whytoggle").addEventListener("click",function(){var c=w.classList.toggle("collapsed");document.getElementById("whytog").textContent=c?"▸ 펼쳐보기":"▾ 접기";});})();
   addEventListener("resize",render);render();
 })();
 </script>
